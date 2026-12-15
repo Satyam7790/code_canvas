@@ -1,0 +1,35 @@
+{
+  "name": "codecanvas",
+  "displayName": "CodeCanvas",
+  "description": "Add persistent image anchors to source files and read them in a synchronized visual preview.",
+  "version": "0.1.0",
+  "publisher": "codecanvas",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Visualization", "Other"],
+  "activationEvents": ["onLanguage:python", "onCommand:codecanvas.openPreview", "onCommand:codecanvas.insertImage", "onCommand:codecanvas.generateGitHubViewer"],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "codecanvas.insertImage", "title": "CodeCanvas: Insert Image" },
+      { "command": "codecanvas.openPreview", "title": "CodeCanvas: Open Preview" },
+      { "command": "codecanvas.togglePreview", "title": "CodeCanvas: Toggle Preview" },
+      { "command": "codecanvas.replaceImage", "title": "CodeCanvas: Replace Image" },
+      { "command": "codecanvas.removeImage", "title": "CodeCanvas: Remove Image" },
+      { "command": "codecanvas.generateGitHubViewer", "title": "CodeCanvas: Generate GitHub Viewer" }
+    ],
+    "keybindings": [
+      { "command": "codecanvas.insertImage", "key": "ctrl+alt+i", "mac": "cmd+alt+i", "when": "editorTextFocus && editorLangId == python" },
+      { "command": "codecanvas.openPreview", "key": "ctrl+alt+o", "mac": "cmd+alt+o", "when": "editorTextFocus && editorLangId == python" }
+    ],
+    "configuration": {
+      "title": "CodeCanvas",
+      "properties": {
+        "codecanvas.githubOutputDirectory": { "type": "string", "default": "docs/codecanvas", "description": "Workspace-relative output directory for the generated static viewer." },
+        "codecanvas.defaultImageWidth": { "type": "integer", "default": 900, "minimum": 240, "maximum": 2400, "description": "Default maximum display width for inserted images in pixels." }
+      }
+    }
+  },
+  "scripts": { "vscode:prepublish": "node --check src/extension.js", "package": "npx --yes @vscode/vsce package" },
+  "devDependencies": { "@vscode/vsce": "^2.26.1" }
+}

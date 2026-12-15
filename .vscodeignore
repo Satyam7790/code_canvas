@@ -1,0 +1,7 @@
+.gitignore
+.vscode/**
+sample/**
+docs/**
+node_modules/**
+**/__pycache__/**
+*.vsix
