@@ -1,4 +1,7 @@
 # CodeCanvas
+Add screenshots to your code, right where they belong.
+
+CodeCanvas lets you insert screenshots into your Python workflow and view them between code sections in a live VS Code preview. Keep coding normally without switching to Jupyter.
 
 CodeCanvas keeps Python source in ordinary `.py` files and stores screenshots as project files. Each image is anchored by a valid Python comment such as `# <codecanvas:image id="abc123" />`. The VS Code preview renders those anchors as image blocks alongside highlighted code. GitHub's native Python viewer does not render these comments; generate the static viewer for GitHub Pages instead.
 
